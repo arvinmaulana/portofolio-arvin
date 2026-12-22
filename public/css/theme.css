@@ -1,0 +1,117 @@
+:root { --line: #dcdcd6; }
+
+/* ---------- Warna tema gelap ---------- */
+html[data-theme="dark"] {
+    --bg: #0e1116;
+    --text: #e8eaf0;
+    --surface: #171b23;
+    --accent: #8ea2ff;
+    --on-accent: #0e1116;   /* warna tulisan di atas tombol/aksen */
+    --line: #2a2f3a;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ---------- Bagian yang warnanya perlu disesuaikan ---------- */
+
+/* Tombol: latar aksen, tulisan gelap */
+html[data-theme="dark"] .button {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* Kartu: garis tipis supaya terlihat terpisah dari latar */
+html[data-theme="dark"] .card {
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+/* Label tools */
+html[data-theme="dark"] .tools li {
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+/* Kotak ajakan kontak: latarnya aksen, jadi tulisannya gelap */
+html[data-theme="dark"] .cta {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+html[data-theme="dark"] .cta .button {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ---------- Bar atas ---------- */
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.site-header .bar { max-width: 1100px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--text); text-decoration: none; }
+.logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--text); color: var(--bg); }
+
+/* Menimpa gaya menu lama (pil melayang) */
+.site-header nav { position: static; display: flex; align-items: center; gap: 22px; width: auto; margin: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+.site-header nav a { padding: 4px 0; background: none; border-radius: 0; color: var(--text); opacity: .65; text-decoration: none; font-size: .95rem; }
+.site-header nav a:hover, .site-header nav a.active { opacity: 1; background: none; color: var(--text); }
+.site-header nav a.active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Tombol tema */
+.theme-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; margin-left: 6px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--text); cursor: pointer; }
+.theme-btn:hover { background: var(--surface); }
+.icon-sun { display: none; }
+html[data-theme="dark"] .icon-sun { display: block; }
+html[data-theme="dark"] .icon-moon { display: none; }
+
+@media (max-width: 640px) {
+    .site-header .bar { padding: 12px 16px; }
+    .brand span:last-child { display: none; }
+    .site-header nav { gap: 14px; }
+    .site-header nav a { font-size: .85rem; }
+}
+
+/* ---------- Hero ---------- */
+main:has(.hero-full) { max-width: none; padding: 0; }
+
+.hero-full { position: relative; isolation: isolate; border-bottom: 1px solid var(--line); }
+
+.hero-wrap { max-width: 1052px; min-height: 600px; margin: 0 auto; padding: 56px 24px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.hero-full h1 { margin: 0; font-size: clamp(4rem, 12vw, 8.5rem); line-height: 1; letter-spacing: -.05em; }
+.hero-full .tagline { margin: 28px 0 0; font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 600; }
+.hero-full .bio { max-width: 52ch; margin: 14px 0 0; opacity: .65; }
+.hero-full .foto { flex-shrink: 0; width: 340px; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 16px; border: 1px solid var(--line); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+.btn { padding: 13px 22px; border: 1px solid var(--text); border-radius: 8px; background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; }
+.btn-outline { background: var(--bg); color: var(--text); }
+
+@media (max-width: 800px) {
+    .hero-wrap { flex-direction: column; align-items: flex-start; min-height: 0; padding: 40px 16px; }
+    .hero-full .foto { width: 100%; max-width: 300px; }
+}
+
+/* ---------- Ukuran hero (layar laptop) ---------- */
+@media (min-width: 801px) {
+    .hero-wrap { max-width: 1100px; min-height: 0; height: 70vh; padding-top: 0; padding-bottom: 0; }
+    .hero-full h1 { font-size: clamp(3.5rem, 7vw, 6.5rem); }
+    .hero-full .tagline { margin-top: 20px; font-size: 1.4rem; }
+    .hero-full .bio { max-width: 48ch; font-size: .95rem; }
+    .hero-full .actions { margin-top: 26px; }
+    .hero-full .foto { width: auto; height: 75%; max-height: 420px; }
+    .hero-wrap .btn { padding: 10px 18px; font-size: .95rem; }
+}
+
+/* ---------- Latar gradasi ---------- */
+:root { --bg: #f3f3f4; --blob: #0000004d; }
+html[data-theme="dark"] { --blob: #ffffff24; }
+
+body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(ellipse 28% 55% at 0% 55%, var(--blob), transparent),
+        radial-gradient(ellipse 28% 55% at 100% 70%, var(--blob), transparent),
+        radial-gradient(ellipse 40% 30% at 15% 100%, var(--blob), transparent);
+}

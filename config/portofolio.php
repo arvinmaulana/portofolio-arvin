@@ -39,6 +39,9 @@ return [
         'Siswa Tersertifikasi Gemini - Universitas (2026)',
     ],
 
+    'status' => 'Terbuka untuk magang',
+    'cv' => '',
+
     'projects' => [
         'kantin-digital' => ['title' => 'Kantin Digital UPNVJ', 'summary' => 'Aplikasi pemesanan kantin berbasis web.', 'tag' => 'Web'],
         'rentfy' => ['title' => 'Rentfy', 'summary' => 'Platform marketplace penyewaan barang.', 'tag' => 'Marketplace'],
