@@ -1,3 +1,3 @@
 <footer>
-    <p>© {{ date('Y') }} Arvin. Dibuat dengan Laravel.</p>
+    <p>© {{ date('Y') }} Portofolio | Arvin Maulana.</p>
 </footer>

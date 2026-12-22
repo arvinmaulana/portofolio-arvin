@@ -1,3 +1,7 @@
+    @extends('layouts.app')
+
+@section('content')
+<div class="about">
     <h2>Pengalaman</h2>
     @foreach (config('portofolio.experiences') as $exp)
         <article>
@@ -19,3 +23,5 @@
             <li>{{ $item }}</li>
         @endforeach
     </ul>
+    </div>
+@endsection

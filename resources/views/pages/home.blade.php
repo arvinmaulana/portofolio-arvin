@@ -4,15 +4,16 @@
     <section class="hero-full">
         <div class="hero-wrap">
             <div>
-                <h1>Arvin</h1>
+                <h2>WELCOME TO MY PORTOFOLIO !</h2>
+                <h1>Im, Arvin </h1>
                 <p class="tagline">{{ config('portofolio.headline', 'Saya membuat web yang rapi dan mudah dipakai.') }}</p>
-                <p class="bio">{{ config('portofolio.bio', 'Mahasiswa Sistem Informasi UPN Veteran Jakarta.') }}</p>
+                <p class="bio">{{ config('portofolio.bio', 'Information System student at UPN "Veteran" Jakarta.') }}</p>
 
                 <div class="actions">
-                    @if (config('portofolio.cv'))
+                    @if (config('portofolio.cv')    )
                         <a class="btn" href="{{ config('portofolio.cv') }}" target="_blank" rel="noopener">Lihat CV ↗</a>
                     @endif
-                    <a class="btn btn-outline" href="{{ route('contact') }}">Hubungi saya</a>
+                    <a class="btn btn-outline" href="{{ route('contact') }}">Contact Me</a>
                 </div>
             </div>
 
@@ -21,4 +22,5 @@
             @endif
         </div>
     </section>
+@include('partials.karya')
 @endsection

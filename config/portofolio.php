@@ -40,7 +40,7 @@ return [
     ],
 
     'status' => 'Terbuka untuk magang',
-    'cv' => '',
+    'cv' => 'https://drive.google.com/file/d/1dRuiIHFVZAZ_QJf1rMV-glhoVYak6Qrd/view?usp=sharing',
 
     'projects' => [
         'kantin-digital' => ['title' => 'Kantin Digital UPNVJ', 'summary' => 'Aplikasi pemesanan kantin berbasis web.', 'tag' => 'Web'],

@@ -49,3 +49,15 @@ if (window.gsap && window.ScrollTrigger && window.SplitText) {
         });
     });
 }
+
+// Tombol Organisasi / Pendidikan
+document.querySelectorAll('[data-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-tab]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+        });
+        document.querySelectorAll('[data-panel]').forEach(function (p) {
+            p.hidden = p.dataset.panel !== btn.dataset.tab;
+        });
+    });
+});

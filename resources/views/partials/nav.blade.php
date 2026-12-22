@@ -1,7 +1,7 @@
 <header class="site-header">
     <div class="bar">
         <a class="brand" href="{{ route('home') }}">
-            <span class="logo">A</span>
+            <span class="logo">AM</span>
             <span>Arvin Maulana</span>
         </a>
 
