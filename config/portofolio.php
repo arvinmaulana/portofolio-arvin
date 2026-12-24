@@ -3,8 +3,6 @@
 return [
     'headline' => 'Product Management & UI/UX Enthusiast',
 
-    'about' => 'Mahasiswa Sistem Informasi UPN Veteran Jakarta (IPK 3.79/4.00) yang tertarik pada Product Management dan UI/UX Design. Adaptif, kolaboratif, dan senang memecahkan masalah pengguna.',
-
     'contacts' => [
         'Email' => 'mailto:arvinmaulanaa26@gmail.com',
         'LinkedIn' => 'https://linkedin.com/in/arvinmaulana',
@@ -27,11 +25,6 @@ return [
         ['role' => 'Mentor', 'org' => 'LOGIC FIKERS', 'date' => 'Sep - Okt 2026', 'desc' => 'Membimbing 41 mahasiswa baru.'],
         ['role' => 'Koordinator Logistik', 'org' => 'PPK ORMAWA', 'date' => 'Jun - Okt 2026', 'desc' => 'Mengelola inventaris 46+ jenis alat dan bahan.'],
         ['role' => 'Staff Event', 'org' => 'PKKMBF-IK UPNVJ', 'date' => 'Jun - Agu 2026', 'desc' => 'Mendukung orientasi fakultas untuk 598+ mahasiswa baru.'],
-    ],
-
-    'publications' => [
-        'Perancangan Sistem Informasi Pemesanan Makanan Berbasis Web Dengan Konsep Take Away Pada UMKM',
-        'Analisis dan Strategi Manajemen Rantai Pasok Pada Sentra Tempe Tahu (KOPTI)',
     ],
 
     'certifications' => [
