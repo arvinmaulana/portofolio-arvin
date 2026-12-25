@@ -21,7 +21,6 @@
                 <p class="ab-org">{{ $kampus }}</p>
             </article>
         @endforeach
-
     </section>
 
     <section class="ab-sec">
@@ -34,22 +33,90 @@
         </div>
 
         @foreach (['kerja', 'organisasi'] as $jenis)
-            <div data-panel="{{ $jenis }}" @if ($jenis !== 'kerja') hidden @endif>
-                @foreach (config('about.pengalaman', []) as $item)
-                    @if ($item[0] === $jenis)
-                        <article class="ab-row">
-                            <div class="ab-top"><h3>{{ $item[1] }}</h3><small>{{ $item[3] }}</small></div>
-                            <p class="ab-org">{{ $item[2] }}</p>
-                            @if (!empty($item[5]))
-                                <p class="ab-desc">{{ $item[5] }}</p>
+            @php
+                // Kelompokkan per induk (isian ke-8). Kalau kosong, pakai nama organisasinya.
+                $perOrg = collect(config('about.pengalaman', []))
+                    ->filter(fn ($e) => ($e[0] ?? '') === $jenis)
+                    ->groupBy(fn ($e) => ($e[7] ?? '') ?: ($e[2] ?? ''));
+            @endphp
+
+            <div class="tl" data-panel="{{ $jenis }}" @if ($jenis !== 'kerja') hidden @endif>
+                @forelse ($perOrg as $org => $grup)
+                    @php
+                        $pertama = $grup->first();
+                        $logo    = $grup->pluck(4)->filter()->first();
+                        $lokasi  = $grup->pluck(6)->filter()->first();
+                        $utama   = $grup->filter(fn ($e) => ($e[2] ?? '') === $org);
+                        $anak    = $grup->reject(fn ($e) => ($e[2] ?? '') === $org);
+                        $u       = $utama->first();
+                    @endphp
+
+                    <article class="tl-item">
+                        <div class="tl-logo">
+                            @if ($logo && file_exists(public_path('images/'.$logo)))
+                                <img src="{{ asset('images/'.$logo) }}" alt="{{ $org }}">
+                            @else
+                                <span>{{ mb_substr($org ?: ($pertama[1] ?? ''), 0, 1) }}</span>
                             @endif
-                        </article>
-                    @endif
-                @endforeach
+                        </div>
+
+                        <div class="tl-body">
+                            @if ($utama->count() === 1 && $anak->count() > 0)
+                                {{-- Peran utama di organisasi, proker di bawahnya --}}
+                                <div class="tl-top">
+                                    <h3>{{ $u[1] ?? '' }}</h3>
+                                    <time>{{ $u[3] ?? '' }}</time>
+                                </div>
+                                <p class="tl-sub">{{ $org }}</p>
+                                @if ($lokasi)
+                                    <p class="tl-sub tl-loc">{{ $lokasi }}</p>
+                                @endif
+                                <div class="tl-roles">
+                                    @foreach ($anak as $r)
+                                        <div class="tl-role">
+                                            <div class="tl-top">
+                                                <h4>{{ $r[1] ?? '' }}</h4>
+                                                <time>{{ $r[3] ?? '' }}</time>
+                                            </div>
+                                            <p class="tl-sub">{{ $r[2] ?? '' }}</p>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @elseif ($grup->count() > 1)
+                                {{-- Beberapa peran di organisasi yang sama --}}
+                                <h3>{{ $org }}</h3>
+                                @if ($lokasi)
+                                    <p class="tl-sub">{{ $lokasi }}</p>
+                                @endif
+                                <div class="tl-roles">
+                                    @foreach ($grup as $r)
+                                        <div class="tl-role">
+                                            <div class="tl-top">
+                                                <h4>{{ $r[1] ?? '' }}</h4>
+                                                <time>{{ $r[3] ?? '' }}</time>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @else
+                                {{-- Satu peran --}}
+                                <div class="tl-top">
+                                    <h3>{{ $pertama[1] ?? '' }}</h3>
+                                    <time>{{ $pertama[3] ?? '' }}</time>
+                                </div>
+                                <p class="tl-sub">{{ $org }}</p>
+                                @if ($lokasi)
+                                    <p class="tl-sub tl-loc">{{ $lokasi }}</p>
+                                @endif
+                            @endif
+                        </div>
+                    </article>
+                @empty
+                    <p class="tl-sub">Belum ada data di kategori ini.</p>
+                @endforelse
             </div>
         @endforeach
     </section>
-
 </div>
 
 <script src="{{ asset('js/about.js') }}"></script>

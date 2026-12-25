@@ -7,12 +7,12 @@
             <div>
                 <h2>WELCOME TO MY PORTOFOLIO !</h2>
                 <h1>I'm, Arvin</h1>
-                <p class="tagline">{{ config('portofolio.headline', 'Saya membuat web yang rapi dan mudah dipakai.') }}</p>
-                <p class="bio">{{ config('portofolio.bio', 'Information System student at UPN "Veteran" Jakarta.') }}</p>
+                <p class="tagline">{{ config('home.headline', 'Saya membuat web yang rapi dan mudah dipakai.') }}</p>
+                <p class="bio">{{ config('home.bio', 'Information System student at UPN "Veteran" Jakarta.') }}</p>
 
                 <div class="actions">
-                    @if (config('portofolio.cv'))
-                        <a class="btn" href="{{ config('portofolio.cv') }}" target="_blank" rel="noopener">View CV ↗</a>
+                    @if (config('home.cv'))
+                        <a class="btn" href="{{ config('home.cv') }}" target="_blank" rel="noopener">View CV ↗</a>
                     @endif
                     <a class="btn btn-outline" href="{{ route('contact') }}">Contact Me</a>
                 </div>
@@ -29,7 +29,7 @@
         <section class="blok">
             <h2>About</h2>
             <p>I'm an Information Systems student at UPNVJ with a growing interest in Product Management and UI/UX Design. I enjoy exploring digital product development, collaborating on projects, and turning ideas into meaningful solutions.</p>
-            <a class="tautan" href="{{ route('about') }}">Baca selengkapnya →</a>
+            <a class="tautan" href="{{ route('about') }}">See More →</a>
         </section>
 
         {{-- ===== PROJECTS ===== --}}
@@ -60,13 +60,13 @@
                     @endforeach
                 </div>
             </section>
-            <a class="tautan semua" href="{{ route('projects') }}">Semua proyek</a>
+            <a class="tautan semua" href="{{ route('projects') }}">View More Projects</a>
         </div>
 
         {{-- ===== CAREER ===== --}}
         <section class="blok">
             <h2>Career</h2>
-            @foreach (array_slice(config('about.pengalaman', []), 0, 3) as [$jenis, $judul, $sub, $waktu, $logo])
+            @foreach (array_slice(config('about.pengalaman', []), 0, 2) as [$jenis, $judul, $sub, $waktu, $logo])
                 <div class="baris">
                     <div class="ikon">
                     @if ($logo && file_exists(public_path('images/'.$logo)))
@@ -88,20 +88,11 @@
         <section class="blok">
             <h2>Tech Stack</h2>
             <ul class="stack">
-                @foreach (config('portofolio.tools', []) as $tool)
+                @foreach (config('home.tools', []) as $tool)
                     <li>{{ $tool }}</li>
                 @endforeach
             </ul>
         </section>
-
-        {{-- ===== ELSEWHERE ===== --}}
-        <section class="blok">
-            <h2>Elsewhere</h2>
-            <div class="luar">
-                @foreach (config('portofolio.contacts', []) as $nama => $link)
-                    <a href="{{ $link }}" target="_blank" rel="noopener">{{ $nama }} <span>↗</span></a>
-                @endforeach
-            </div>
-        </section>
+        
     </div>
 @endsection

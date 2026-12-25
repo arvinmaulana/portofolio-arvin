@@ -5,13 +5,13 @@
 
     <div class="filters">
         <button data-filter="">Semua</button>
-        @foreach (array_unique(array_column(config('portofolio.projects'), 'tag')) as $tag)
+        @foreach (array_unique(array_column(config('home.projects'), 'tag')) as $tag)
             <button data-filter="{{ $tag }}">{{ $tag }}</button>
         @endforeach
     </div>
 
     <div class="grid">
-        @foreach (config('portofolio.projects') as $slug => $project)
+        @foreach (config('home.projects') as $slug => $project)
             @include('partials.card')
         @endforeach
     </div>

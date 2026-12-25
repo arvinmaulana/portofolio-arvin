@@ -14,7 +14,7 @@
     <h1>Contact Me</h1>
 
     <div class="kontak-grid">
-        @foreach (config('portofolio.contacts', []) as $nama => $link)
+        @foreach (config('home.contacts', []) as $nama => $link)
             <a class="kontak-card" href="{{ $link }}" target="_blank" rel="noopener">
                 <strong>{{ $nama }} ↗</strong>
                 <span>{{ str_replace(['mailto:', 'https://'], '', $link) }}</span>
