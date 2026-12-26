@@ -8,8 +8,6 @@
         <p>
             I'm currently in my third semester of Information Systems at UPNVJ, where I'm continuously exploring the intersection of technology, business, and user experience.
             My interest in Product Management and UI/UX Design has led me to develop skills in digital product development, product roadmapping, and user-centered problem solving through KSM VeteranTech and hands-on experience with Figma.
-            Outside the classroom, I've gained valuable experience through organizational activities and campus projects. These include serving as a Host & Co-Host at a national-level event organized by Belmawa Dikti and contributing to a campus project that exceeded its initial waste-collection target by 415.6%.
-            I enjoy learning, adapting to new environments, and working with others to bring ideas to life. I'm currently looking for opportunities to grow professionally and contribute through an independent internship program.
         </p>
     </header>
 
@@ -27,8 +25,8 @@
         <div class="ab-tabhead">
             <h2>Experience</h2>
             <div class="ab-tabs">
-                <button type="button" class="on" data-tab="kerja">Work Experience</button>
-                <button type="button" data-tab="organisasi">Organization Experience</button>
+                <button type="button" class="on" data-tab="kerja">Work</button>
+                <button type="button" data-tab="organisasi">Organization</button>
             </div>
         </div>
 

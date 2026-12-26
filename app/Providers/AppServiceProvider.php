@@ -13,7 +13,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        foreach (['about', 'home', 'proyek'] as $nama) {
+        foreach (['about', 'home', 'portofolio'] as $nama) {
             config([$nama => require resource_path("menu/$nama.php")]);
         }
     }

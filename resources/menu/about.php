@@ -1,8 +1,5 @@
 <?php
 
-// Format pengalaman:
-// [jenis, judul, organisasi/proker, waktu, file logo, deskripsi (tidak dipakai), lokasi, induk]
-// "induk" diisi nama organisasi induknya kalau baris ini adalah proker/bagian dari organisasi lain.
 return [
     'pendidikan' => [
         ['Bachelor of Information Systems', 'Universitas Pembangunan Nasional Veteran Jakarta', 'Agu 2025 - sekarang'],

@@ -1,14 +1,13 @@
 <header class="site-header">
     <div class="bar">
         <a class="brand" href="{{ route('home') }}">
-            <span class="logo">AM</span>
             <span>Arvin Maulana</span>
         </a>
 
         <nav aria-label="Menu utama">
             <a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')])>Home</a>
             <a href="{{ route('about') }}" @class(['active' => request()->routeIs('about')])>About</a>
-            <a href="{{ route('projects') }}" @class(['active' => request()->routeIs('projects*')])>Projects</a>
+            <a href="{{ route('portofolio') }}" @class(['active' => request()->routeIs('portofolio*')])>Portofolio</a>
             <a href="{{ route('contact') }}" @class(['active' => request()->routeIs('contact')])>Contact</a>
 
             <button type="button" class="theme-btn" data-theme-toggle aria-label="Ganti tema gelap atau terang">
