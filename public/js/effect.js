@@ -7,6 +7,7 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
         try { localStorage.setItem('tema', next); } catch (e) {}
     });
 });
+
 // Animasi GSAP
 if (window.gsap && window.ScrollTrigger && window.SplitText) {
     gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -15,7 +16,7 @@ if (window.gsap && window.ScrollTrigger && window.SplitText) {
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
         document.fonts.ready.then(function () {
 
-            // Hero: muncul berurutan saat halaman dibuka
+            // Hero (Home): muncul berurutan
             if (document.querySelector('.hero-full')) {
                 var nama = SplitText.create('.hero-full h1', { type: 'chars', mask: 'chars' });
                 var slogan = SplitText.create('.hero-full .tagline', { type: 'words', mask: 'words' });
@@ -26,7 +27,6 @@ if (window.gsap && window.ScrollTrigger && window.SplitText) {
                     .from('.hero-full .bio, .hero-full .actions', { y: 20, autoAlpha: 0, stagger: 0.12 }, '-=0.5')
                     .from('.hero-full .foto', { x: 60, autoAlpha: 0, duration: 1 }, 0.2);
 
-                // Foto bergerak pelan mengikuti scroll
                 if (document.querySelector('.hero-full .foto')) {
                     gsap.to('.hero-full .foto', {
                         yPercent: 10,
@@ -36,16 +36,44 @@ if (window.gsap && window.ScrollTrigger && window.SplitText) {
                 }
             }
 
-            // Judul bagian lain: muncul per kata saat discroll
-            document.querySelectorAll('main h2').forEach(function (judul) {
+            // Judul di SEMUA halaman: muncul per kata
+            document.querySelectorAll('main h1, main h2').forEach(function (judul) {
+                if (judul.closest('.hero-full')) return;
                 var kata = SplitText.create(judul, { type: 'words', mask: 'words' });
                 gsap.from(kata.words, {
                     yPercent: 110,
                     stagger: 0.05,
                     ease: 'power3.out',
-                    scrollTrigger: { trigger: judul, start: 'top 85%' }
+                    scrollTrigger: { trigger: judul, start: 'top 90%' }
                 });
             });
+
+            // Isi halaman: naik sambil muncul saat terlihat di layar
+            var isi = document.querySelectorAll([
+                '.home-bawah .blok > p', '.baris', '.stk', '.hl-stats', '.hl-musik',  // Home
+                '.ab p:not(.ab-row p, .tl-item p)', '.ab-row', '.tl-item',            // About                                               // About
+                '.pf-card',                                                           // Portofolio
+                '.dt-kiri', '.dt section',                                            // Detail project
+                '.ct form', '.ct-kotak .ct-item',                                     // Contact
+                '.kaki-isi'                                                           // Footer
+            ].join(', '));
+
+            gsap.set(isi, { autoAlpha: 0, y: 30 });
+
+            var pengamat = new IntersectionObserver(function (daftar) {
+                var tampil = daftar.filter(function (d) { return d.isIntersecting; })
+                                   .map(function (d) { pengamat.unobserve(d.target); return d.target; });
+                if (!tampil.length) return;
+                gsap.to(tampil, {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: 0.7,
+                    stagger: 0.1,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity,visibility'
+                });
+            });
+            isi.forEach(function (el) { pengamat.observe(el); });
         });
     });
 }
@@ -61,3 +89,17 @@ document.querySelectorAll('[data-tab]').forEach(function (btn) {
         });
     });
 });
+
+// Click ripple
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.addEventListener('click', function (e) {
+        if (e.detail === 0) return; // abaikan klik dari keyboard
+
+        var riak = document.createElement('span');
+        riak.className = 'riak';
+        riak.style.left = e.clientX + 'px';
+        riak.style.top = e.clientY + 'px';
+        riak.addEventListener('animationend', function () { riak.remove(); });
+        document.body.appendChild(riak);
+    });
+}

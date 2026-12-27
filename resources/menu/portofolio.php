@@ -14,9 +14,9 @@ return [
        ===================================================== */
     'proyek' => [
         [
-            'judul'   => 'Kantin Digital UPNVJ',
-            'singkat' => 'Aplikasi pemesanan kantin berbasis web.',
-            'detail'  => 'Aplikasi web untuk memesan makanan di kantin UPNVJ, dengan tiga peran pengguna: pembeli, penjual (tenant), dan admin. Fitur utamanya meliputi pemesanan menu, pembayaran QRIS dengan konfirmasi oleh penjual, status pesanan, riwayat pembelian dengan tombol Pesan Lagi, serta pengelolaan profil toko (jam operasional dan status buka). Peran saya sebagai full-stack developer: membangun tampilan dengan Laravel Blade, mengembangkan alur pemesanan dan pembayaran, serta mengelola data dengan MySQL.',
+            'judul'   => 'Digital Canteen UPNVJ',
+            'singkat' => 'A web-based platform for ordering, paying, and tracking campus canteen orders.',
+            'detail'  => 'UPNVJ Digital Canteen is an integrated digital ecosystem that connects buyers, canteen vendors, and administrators in a single unified system, streamlining the process of ordering, payment, and order tracking.',
             'foto'    => 'kantin.png',
             'tags'    => ['Laravel', 'MySQL', 'JavaScript'],
             'demo'    => 'https://kantindigital-upnvj.kesug.com/',
@@ -24,8 +24,8 @@ return [
         ],
         [
             'judul'   => 'Rentfy',
-            'singkat' => 'Platform marketplace penyewaan barang.',
-            'detail'  => 'Rentfy adalah prototipe marketplace sewa barang yang mempertemukan penyewa dengan pemilik barang, mulai dari kamera, elektronik, perkakas, sampai perlengkapan camping dan olahraga. Fitur utamanya meliputi pencarian berdasarkan kategori, panduan cara kerja, pesanan, chat, dan profil pengguna. Peran saya sebagai UI/UX designer: merancang alur pengguna, menyusun struktur halaman dan navigasi, serta membuat desain antarmuka dan prototipe.',
+            'singkat' => 'A peer-to-peer marketplace for safe and easy item rentals.',
+            'detail'  => 'Rentfy is an integrated digital marketplace that connects item owners and renters in a single unified system, making the rental process easier and safer while maximizing the use of items..',
             'foto'    => 'rentfy.png',
             'tags'    => ['HTML', 'JavaScript', 'CSS'],
             'demo'    => 'https://rentfy.netlify.app/#',
@@ -42,16 +42,34 @@ return [
        ===================================================== */
     'sertifikat' => [
         [
-            'judul'      => 'Data Classification and Summarization Using IBM Granite',
-            'keterangan' => '2025',
-            'foto'       => 'sertif-granite.png',
-            'link'       => 'https://www.credly.com/badges/3e64ef66-dfc3-4fe5-b5d2-5a564c156a30/public_url',
+            'judul'      => 'Product Management Basic - Veterantech',
+            'keterangan' => '2026',
+            'foto'       => 'pm-basic.png',
+            'link'       => 'https://drive.google.com/file/d/1P3vQwvyEAbBSA4bYbtvMdF0k6skop_ey/view?usp=sharing',
+        ],
+        [
+            'judul'      => 'Semifinal - TDC Summerfest ITS',
+            'keterangan' => '2026',
+            'foto'       => 'tdc-summerfest.png',
+            'link'       => 'https://drive.google.com/file/d/1nMAm8lxS9ZmfSpMIUlSloZMjlmTp8O0C/view?usp=sharing',
+        ],
+        [
+            'judul'      => 'Tim Pelaksana - PPK ORMAWA BEMF-IK UPNVJ',
+            'keterangan' => '2026',
+            'foto'       => 'ppk-ormawa.png',
+            'link'       => 'https://drive.google.com/file/d/1fVwwcBZWblRY2ngSqA2zHv-XAdLjPnOZ/view?usp=sharing',
         ],
         [
             'judul'      => 'Siswa Tersertifikasi Gemini - Universitas',
             'keterangan' => '2026',
             'foto'       => 'sertif-gemini.png',
             'link'       => 'https://edu.google.accredible.com/077245e1-08c8-4d85-87cd-d9d9b8a0f4d2',
+        ],
+        [
+            'judul'      => 'Data Classification and Summarization Using IBM Granite',
+            'keterangan' => '2025',
+            'foto'       => 'sertif-granite.png',
+            'link'       => 'https://www.credly.com/badges/3e64ef66-dfc3-4fe5-b5d2-5a564c156a30/public_url',
         ],
     ],
 

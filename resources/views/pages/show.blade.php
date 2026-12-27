@@ -2,13 +2,13 @@
 
 @section('content')
 @php use Illuminate\Support\Str; @endphp
-<div class="dt">
-    {{-- KOLOM KIRI --}}
-    <div class="dt-kiri">
-        <div class="dt-atas">
-            <a class="dt-pil" href="{{ route('portofolio') }}">← Back to Portfolio</a>
-            <span class="dt-pil">{{ sprintf('%02d / %02d', $no, $total) }}</span>
-        </div>
+<a class="dt-pil dt-kembali" href="{{ route('portofolio') }}">← Back to Portfolio</a>
+
+    <div class="dt">
+        <div class="dt-kiri">
+            <div class="dt-atas">
+                <span class="dt-pil">{{ sprintf('%02d / %02d', $no, $total) }}</span>
+            </div>
 
         <div class="dt-foto">
             @if (!empty($p['foto']) && file_exists(public_path('images/'.$p['foto'])))

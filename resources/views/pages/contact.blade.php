@@ -1,25 +1,66 @@
 @extends('layouts.app')
 
 @section('content')
-<style>
-    .kontak > p { margin: 0 0 32px; opacity: .65; }
-    .kontak-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .kontak-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); text-decoration: none; overflow-wrap: anywhere; transition: transform .2s, border-color .2s; }
-    .kontak-card:hover { transform: translateY(-4px); border-color: var(--text); }
-    .kontak-card strong { font-size: 1.2rem; }
-    .kontak-card span { opacity: .7; font-size: .95rem; }
-</style>
+<div class="ct">
 
-<section class="kontak">
-    <h1>Contact Me</h1>
+    {{-- ===== FORM PESAN PRIBADI ===== --}}
+    <section>
+        <h1>Get in Touch</h1>
+        <p class="ct-redup">Have a question, feedback, or just want to say hello? Feel free to send me a message.</p>
+        @if (session('sukses')) <p>{{ session('sukses') }}</p> @endif
+        @if ($errors->pesan->any()) <p>{{ $errors->pesan->first() }}</p> @endif
 
-    <div class="kontak-grid">
-        @foreach (config('home.contacts', []) as $nama => $link)
-            <a class="kontak-card" href="{{ $link }}" target="_blank" rel="noopener">
-                <strong>{{ $nama }} ↗</strong>
-                <span>{{ str_replace(['mailto:', 'https://'], '', $link) }}</span>
-            </a>
-        @endforeach
-    </div>
-</section>
+        <form method="POST" action="{{ route('contact.kirim') }}">
+            @csrf
+            <div class="ct-dua">
+                <label>Name <input name="nama" maxlength="60" value="{{ old('nama') }}" required></label>
+                <label>Email <input type="email" name="email" value="{{ old('email') }}" required></label>
+            </div>
+            <label>
+                <span class="ct-baris">Message <small id="hitung">0 / 500</small></span>
+                <textarea name="pesan" id="pesan" rows="5" maxlength="500" required>{{ old('pesan') }}</textarea>
+            </label>
+            <button class="ct-kirim">Send Message</button>
+        </form>
+    </section>
+
+    {{-- ===== KOMENTAR ===== --}}
+    <section id="komentar">
+        <h2>Commentar <span class="ct-redup">({{ $komentar->count() }})</span></h2>
+
+        <div class="ct-kotak">
+            @forelse ($komentar as $k)
+                @php $w = \Illuminate\Support\Carbon::parse($k->created_at); @endphp
+                <div class="ct-item">
+                    <span class="ct-ava">{{ mb_strtoupper(mb_substr($k->nama, 0, 1)) }}</span>
+                    <div class="ct-isi">
+                        <div class="ct-baris">
+                            <strong>{{ $k->nama }}</strong>
+                            <small>{{ $w->gt(now()->subWeek()) ? $w->diffForHumans(short: true) : $w->format('M d, Y') }}</small>
+                        </div>
+                        <p>{{ $k->isi }}</p>
+                    </div>
+                </div>
+            @empty
+                <p class="ct-item ct-redup">No comments yet.</p>
+            @endforelse
+        </div>
+
+        <form class="ct-kotak ct-tulis" method="POST" action="{{ route('komentar.kirim') }}">
+            @csrf
+            @if ($errors->komentar->any()) <p>{{ $errors->komentar->first() }}</p> @endif
+            <label>Your Name <input name="komentar_nama" maxlength="60" value="{{ old('komentar_nama') }}" required></label>
+            <label>Write a Comment <textarea name="komentar_isi" rows="3" maxlength="500" required>{{ old('komentar_isi') }}</textarea></label>
+            <button class="ct-kirim">Post Comment</button>
+        </form>
+    </section>
+</div>
+
+<script>
+// Hitung jumlah karakter pesan
+const pesan = document.getElementById('pesan');
+const hitung = () => document.getElementById('hitung').textContent = pesan.value.length + ' / 500';
+pesan.addEventListener('input', hitung);
+hitung();
+</script>
 @endsection
