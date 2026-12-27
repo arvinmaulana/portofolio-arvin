@@ -44,7 +44,7 @@
                         $slug = ['html' => 'html5', 'css' => 'css3'][$slug] ?? $slug;
                         $logo = $slug === 'gsap'
                             ? asset('images/gsap.png')
-                            : "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/{$slug}/{$slug}-original.svg";
+                            : "/images/tech/{$slug}/{$slug}-original.svg";
                     @endphp
                     <span>
                         <img src="{{ $logo }}" alt="" width="18" height="18" onerror="this.remove()">

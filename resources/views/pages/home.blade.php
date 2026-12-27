@@ -66,7 +66,7 @@
                 <div class="stk-track">
                     @foreach (array_merge($stack, $stack) as $i => $t)
                         <span class="stk-chip" @if ($i >= count($stack)) aria-hidden="true" @endif>
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/{{ $t[1] }}/{{ $t[1] }}-original.svg"
+                            <img src="/images/tech/{{ $t[1] }}/{{ $t[1] }}-original.svg"
                                  alt="" width="14" height="14" loading="lazy">
                             {{ $t[0] }}
                         </span>
