@@ -1,21 +1,24 @@
 @extends('layouts.app')
 
 @section('content')
+@php
+    // Tanggal di about.php berbahasa Indonesia, jadi diubah saat mode EN
+    $tgl = fn ($t) => app()->getLocale() === 'en'
+        ? strtr($t ?? '', ['Mei' => 'May', 'Agu' => 'Aug', 'Okt' => 'Oct', 'Des' => 'Dec', 'Sekarang' => 'Present', 'sekarang' => 'Present'])
+        : ($t ?? '');
+@endphp
 <div class="ab">
     <header class="ab-head">
-        <h1>About</h1>
-        <p class="ab-meta">Jakarta, Indonesia — Open To Work</p>
-        <p>
-            I'm currently in my third semester of Information Systems at UPNVJ, where I'm continuously exploring the intersection of technology, business, and user experience.
-            My interest in Product Management and UI/UX Design has led me to develop skills in digital product development, product roadmapping, and user-centered problem solving through KSM VeteranTech and hands-on experience with Figma.
-        </p>
+        <h1>{{ __('About') }}</h1>
+        <p class="ab-meta">Jakarta, Indonesia — {{ __('Open To Work') }}</p>
+        <p>{{ __("I'm currently in my third semester of Information Systems at UPNVJ, where I'm continuously exploring the intersection of technology, business, and user experience. My interest in Product Management and UI/UX Design has led me to develop skills in digital product development, product roadmapping, and user-centered problem solving through KSM VeteranTech and hands-on experience with Figma.") }}</p>
     </header>
 
     <section class="ab-sec">
-        <h2>Education</h2>
+        <h2>{{ __('Education') }}</h2>
         @foreach (config('about.pendidikan', []) as [$gelar, $kampus, $waktu])
             <article class="ab-row">
-                <div class="ab-top"><h3>{{ $gelar }}</h3><small>{{ $waktu }}</small></div>
+                <div class="ab-top"><h3>{{ __($gelar) }}</h3><small>{{ $tgl($waktu) }}</small></div>
                 <p class="ab-org">{{ $kampus }}</p>
             </article>
         @endforeach
@@ -23,10 +26,10 @@
 
     <section class="ab-sec">
         <div class="ab-tabhead">
-            <h2>Experience</h2>
+            <h2>{{ __('Experience') }}</h2>
             <div class="ab-tabs">
-                <button type="button" class="on" data-tab="kerja">Work</button>
-                <button type="button" data-tab="organisasi">Organization</button>
+                <button type="button" class="on" data-tab="kerja">{{ __('Work') }}</button>
+                <button type="button" data-tab="organisasi">{{ __('Organization') }}</button>
             </div>
         </div>
 
@@ -62,8 +65,8 @@
                             @if ($utama->count() === 1 && $anak->count() > 0)
                                 {{-- Peran utama di organisasi, proker di bawahnya --}}
                                 <div class="tl-top">
-                                    <h3>{{ $u[1] ?? '' }}</h3>
-                                    <time>{{ $u[3] ?? '' }}</time>
+                                    <h3>{{ __($u[1] ?? '') }}</h3>
+                                    <time>{{ $tgl($u[3] ?? '') }}</time>
                                 </div>
                                 <p class="tl-sub">{{ $org }}</p>
                                 @if ($lokasi)
@@ -73,8 +76,8 @@
                                     @foreach ($anak as $r)
                                         <div class="tl-role">
                                             <div class="tl-top">
-                                                <h4>{{ $r[1] ?? '' }}</h4>
-                                                <time>{{ $r[3] ?? '' }}</time>
+                                                <h4>{{ __($r[1] ?? '') }}</h4>
+                                                <time>{{ $tgl($r[3] ?? '') }}</time>
                                             </div>
                                             <p class="tl-sub">{{ $r[2] ?? '' }}</p>
                                         </div>
@@ -90,8 +93,8 @@
                                     @foreach ($grup as $r)
                                         <div class="tl-role">
                                             <div class="tl-top">
-                                                <h4>{{ $r[1] ?? '' }}</h4>
-                                                <time>{{ $r[3] ?? '' }}</time>
+                                                <h4>{{ __($r[1] ?? '') }}</h4>
+                                                <time>{{ $tgl($r[3] ?? '') }}</time>
                                             </div>
                                         </div>
                                     @endforeach
@@ -99,8 +102,8 @@
                             @else
                                 {{-- Satu peran --}}
                                 <div class="tl-top">
-                                    <h3>{{ $pertama[1] ?? '' }}</h3>
-                                    <time>{{ $pertama[3] ?? '' }}</time>
+                                    <h3>{{ __($pertama[1] ?? '') }}</h3>
+                                    <time>{{ $tgl($pertama[3] ?? '') }}</time>
                                 </div>
                                 <p class="tl-sub">{{ $org }}</p>
                                 @if ($lokasi)
@@ -110,7 +113,7 @@
                         </div>
                     </article>
                 @empty
-                    <p class="tl-sub">Belum ada data di kategori ini.</p>
+                    <p class="tl-sub">{{ __('No data in this category yet.') }}</p>
                 @endforelse
             </div>
         @endforeach

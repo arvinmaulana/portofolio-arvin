@@ -59,3 +59,10 @@ Route::post('/comment', function (\Illuminate\Http\Request $request) {
 
     return redirect(route('contact').'#komentar');
 })->middleware('throttle:5,1')->name('komentar.kirim');
+
+// Ganti bahasa
+Route::get('/lang/{locale}', function (string $locale) {
+    session(['locale' => $locale]);
+
+    return back();
+})->whereIn('locale', ['en', 'id'])->name('bahasa');
