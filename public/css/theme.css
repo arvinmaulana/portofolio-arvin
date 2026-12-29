@@ -69,7 +69,7 @@ main:has(.hero-full) { max-width: none; padding: 0; }
 
 .hero-full { position: relative; isolation: isolate; border-bottom: 1px solid var(--line); }
 .hero-wrap { max-width: 1100px; height: 70vh; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
-.hero-full h1 { margin: 0; font-size: clamp(3.5rem, 7vw, 6.5rem); line-height: 1; letter-spacing: -.05em; }
+.hero-full h1 { margin: 0; font-size: clamp(2.25rem, 4.5vw, 3.5rem); line-height: 1.15; letter-spacing: -.04em; word-break: normal; overflow-wrap: normal; }
 .hero-full .tagline { margin: 20px 0 0; font-size: 1.4rem; font-weight: 600; }
 .hero-full .bio { max-width: 48ch; margin: 14px 0 0; font-size: .95rem; opacity: .65; }
 .hero-full .foto { flex-shrink: 0; width: auto; height: 75%; max-height: 420px; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 16px; border: 1px solid var(--line); }
@@ -80,7 +80,7 @@ main:has(.hero-full) { max-width: none; padding: 0; }
 
 @media (max-width: 800px) {
     .hero-wrap { flex-direction: column; align-items: flex-start; height: auto; padding: 40px 16px; }
-    .hero-full h1 { font-size: clamp(4rem, 12vw, 8.5rem); }
+    .hero-full h1 { font-size: clamp(2.25rem, 9vw, 3.5rem); }
     .hero-full .tagline { margin-top: 28px; font-size: clamp(1.3rem, 2.5vw, 1.75rem); }
     .hero-full .bio { max-width: 52ch; font-size: 1rem; }
     .hero-full .foto { width: 100%; max-width: 300px; height: auto; max-height: none; }
@@ -223,7 +223,7 @@ main:has(.pf) { max-width: 1052px; padding: 56px 24px 64px; }
 .pf-foto img { display: block; width: 100%; height: auto; object-fit: contain; }
 .pf-isi { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 16px; }
 .pf-isi h3 { margin: 0 0 6px; font-size: 1.1rem; }
-.pf-isi p { margin: 0 0 16px; font-size: .95rem; opacity: .65; }
+.pf-isi p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; flex: none; margin: 0 0 16px; font-size: .95rem; opacity: .65; }
 .pf-btn { margin-top: auto; padding: 5px 16px; border-radius: 6px; background: var(--text); color: var(--bg); font-size: .9rem; font-weight: 600; text-decoration: none; }
 .pf-card a.pf-btn::after { content: ""; position: absolute; inset: 0; }
 
@@ -338,4 +338,28 @@ main:has(.ct) { max-width: 776px; padding: 40px 24px 64px; }
 @keyframes riak {
     from { transform: scale(0); opacity: .7; }
     to   { transform: scale(1); opacity: 0; }
+}
+
+/* =========================================================
+   11. MENU BAWAH (KHUSUS HP)
+   ========================================================= */
+@media (max-width: 640px) {
+    .site-header { backdrop-filter: none; background: var(--bg); }
+
+    .site-header nav {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        justify-content: space-around;
+        gap: 4px;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        background: var(--surface);
+        box-shadow: 0 8px 24px #00000026;
+    }
+    .site-header nav a { flex: 1; padding: 10px 4px; text-align: center; font-size: .85rem; }
+
+    body { padding-bottom: 80px; }
 }

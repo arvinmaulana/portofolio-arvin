@@ -5,8 +5,8 @@
     <section class="hero-full">
         <div class="hero-wrap">
             <div>
-                <h2>{{ __('WELCOME TO MY PORTOFOLIO !') }}</h2>
-                <h1>{{ __("I'm, Arvin") }}</h1>
+                <h2>{{ __("Hello, I'm Arvin") }}</h2>
+                <h1>{{ __("UI/UX DESIGNER") }}</h1>
                 <p class="bio">{{ __(config('home.bio', 'Information System student at UPN "Veteran" Jakarta.')) }}</p>
 
                 <div class="actions">

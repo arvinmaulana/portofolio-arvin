@@ -25,7 +25,8 @@ return [
         ['MySQL',      'mysql'],
         ['Git',        'git'],
         ['Figma',      'figma'],
-        ['Nextjs',      'nextjs'],
+        ['Nextjs',     'nextjs'],
+        ['TiDB',       'tidb'],
     ],
 
     /* ========== Highlights ========== */

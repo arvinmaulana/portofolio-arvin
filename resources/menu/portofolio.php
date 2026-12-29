@@ -4,32 +4,29 @@ return [
 
     /* =====================================================
        PROJECTS (tab "Projects")
-       judul   : nama proyek
-       singkat : deskripsi di kartu
-       detail  : penjelasan panjang (halaman detail)
-       foto    : nama file di public/images/
-       tags    : teknologi yang dipakai
-       demo    : link web (kosong = tombol Details hilang)
-       kode    : link GitHub
+       judul  : nama proyek
+       detail : penjelasan (di kartu terpotong 2 baris)
+       foto   : nama file di public/images/
+       tags   : teknologi yang dipakai
+       demo   : link web (kosong = tombol Details hilang)
+       kode   : link GitHub
        ===================================================== */
     'proyek' => [
         [
-            'judul'   => 'Digital Canteen UPNVJ',
-            'singkat' => 'A web-based platform for ordering, paying, and tracking campus canteen orders.',
-            'detail'  => 'UPNVJ Digital Canteen is an integrated digital ecosystem that connects buyers, canteen vendors, and administrators in a single unified system, streamlining the process of ordering, payment, and order tracking.',
-            'foto'    => 'kantin.png',
-            'tags'    => ['Laravel', 'MySQL', 'JavaScript'],
-            'demo'    => 'https://kantindigital-upnvj.kesug.com/',
-            'kode'    => '',
+            'judul'  => 'Kantin Digital UPNVJ',
+            'detail' => 'UPNVJ Digital Canteen is an integrated digital ecosystem that connects buyers, canteen vendors, and administrators in a single unified system, streamlining the process of ordering, payment, and order tracking.',
+            'foto'   => 'kantin.png',
+            'tags'   => ['Laravel', 'MySQL', 'JavaScript'],
+            'demo'   => 'https://kantindigital-upnvj.kesug.com/',
+            'kode'   => '',
         ],
         [
-            'judul'   => 'Rentfy',
-            'singkat' => 'A peer-to-peer marketplace for safe and easy item rentals.',
-            'detail'  => 'Rentfy is an integrated digital marketplace that connects item owners and renters in a single unified system, making the rental process easier and safer while maximizing the use of items..',
-            'foto'    => 'rentfy.png',
-            'tags'    => ['HTML', 'JavaScript', 'CSS'],
-            'demo'    => 'https://rentfy.netlify.app/#',
-            'kode'    => '',
+            'judul'  => 'Rentfy',
+            'detail' => 'Rentfy is an integrated digital marketplace that connects item owners and renters in a single unified system, making the rental process easier and safer while maximizing the use of items.',
+            'foto'   => 'rentfy.png',
+            'tags'   => ['HTML', 'JavaScript', 'CSS'],
+            'demo'   => 'https://rentfy.netlify.app/#',
+            'kode'   => '',
         ],
     ],
 
@@ -38,7 +35,7 @@ return [
        judul      : nama sertifikat
        keterangan : tahun atau penerbit
        foto       : nama file di public/images/
-       link       : link sertifikat (kosong = tombol hilang)
+       link       : link sertifikat (kosong = buka fotonya)
        ===================================================== */
     'sertifikat' => [
         [

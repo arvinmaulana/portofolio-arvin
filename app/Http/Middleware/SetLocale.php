@@ -15,8 +15,6 @@ class SetLocale
      */
         public function handle(Request $request, Closure $next): Response
     {
-        app()->setLocale($request->session()->get('locale', 'en'));
-
         return $next($request);
     }
 }
