@@ -50,12 +50,11 @@ if (window.gsap && window.ScrollTrigger && window.SplitText) {
 
             // Isi halaman: naik sambil muncul saat terlihat di layar
             var isi = document.querySelectorAll([
-                '.home-bawah .blok > p', '.baris', '.stk', '.hl-stats', '.hl-musik',  // Home
+                '.home-bawah .blok > p', '.baris', '.sk-card', '.hl-stats', '.hl-musik',  // Home
                 '.ab p:not(.ab-row p, .tl-item p)', '.ab-row', '.tl-item',            // About                                               // About
                 '.pf-card',                                                           // Portofolio
                 '.dt-kiri', '.dt section',                                            // Detail project
                 '.ct form', '.ct-kotak .ct-item',                                     // Contact
-                '.kaki-isi'                                                           // Footer
             ].join(', '));
 
             gsap.set(isi, { autoAlpha: 0, y: 30 });

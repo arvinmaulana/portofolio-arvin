@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('content')
-    {{-- ===== HERO ===== --}}
+    {{-- ===== HERO (teks diatur di config/home.php) ===== --}}
     <section class="hero-full">
         <div class="hero-wrap">
             <div>
-                <h2>{{ __("Hello, I'm Arvin") }}</h2>
-                <h1>{{ __("UI/UX DESIGNER") }}</h1>
-                <p class="bio">{{ __(config('home.bio', 'Information System student at UPN "Veteran" Jakarta.')) }}</p>
+                <h2>{{ __(config('home.salam')) }}</h2>
+                <h1>{{ __(config('home.judul')) }}</h1>
+                <p class="bio">{{ __(config('home.bio')) }}</p>
 
                 <div class="actions">
                     @if (config('home.cv'))
@@ -18,33 +18,40 @@
             </div>
 
             @if (file_exists(public_path('images/foto.png')))
-                <img class="foto" src="{{ asset('images/foto.png') }}" alt="Foto Arvin Maulana">
+                <div id="lanyard" class="kartu-3d" data-foto="{{ asset('images/foto.png') }}"></div>
+                @viteReactRefresh
+                @vite('resources/js/lanyard.jsx')
             @endif
         </div>
     </section>
 
     <div class="home-bawah">
-        {{-- ===== ABOUT ===== --}}
+        {{-- ===== ABOUT (teks diatur di config/home.php) ===== --}}
         <section class="blok">
             <h2>{{ __('About') }}</h2>
-            <p>{{ __("I'm an Information Systems student at UPNVJ with a growing interest in Product Management and UI/UX Design. I enjoy exploring digital product development, collaborating on projects, and turning ideas into meaningful solutions.") }}</p>
+            <p>{{ __(config('home.about')) }}</p>
             <a class="tautan" href="{{ route('about') }}">{{ __('See More') }} →</a>
         </section>
 
-        {{-- ===== Skills ===== --}}
-        @php $stack = config('home.stack', []); @endphp
+        {{-- ===== SKILLS (daftar diatur di config/home.php) ===== --}}
+        @php $skills = config('home.skills', []); @endphp
         <section class="blok" id="stack">
             <h2>Skills</h2>
-            <div class="stk">
-                <div class="stk-track">
-                    @foreach (array_merge($stack, $stack) as $i => $t)
-                        <span class="stk-chip" @if ($i >= count($stack)) aria-hidden="true" @endif>
-                            <img src="/images/tech/{{ $t[1] }}/{{ $t[1] }}-original.svg"
-                                 alt="" width="14" height="14" loading="lazy">
-                            {{ $t[0] }}
-                        </span>
-                    @endforeach
-                </div>
+            <div class="sk">
+                @foreach ($skills as $kategori => $daftar)
+                    <div class="sk-card">
+                        <p class="sk-judul">{{ $kategori }}</p>
+                        <div class="sk-list">
+                            @foreach ($daftar as $ikon => $nama)
+                                <span class="stk-chip">
+                                    <img src="{{ asset("images/tech/$ikon/$ikon-original.svg") }}"
+                                         alt="" width="16" height="16" loading="lazy">
+                                    {{ $nama }}
+                                </span>
+                            @endforeach
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </section>
 

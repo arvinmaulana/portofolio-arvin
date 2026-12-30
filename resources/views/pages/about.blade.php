@@ -14,16 +14,31 @@
         <p>{{ __("I'm currently in my third semester of Information Systems at UPNVJ, where I'm continuously exploring the intersection of technology, business, and user experience. My interest in Product Management and UI/UX Design has led me to develop skills in digital product development, product roadmapping, and user-centered problem solving through KSM VeteranTech and hands-on experience with Figma.") }}</p>
     </header>
 
+    {{-- ===== EDUCATION ===== --}}
     <section class="ab-sec">
         <h2>{{ __('Education') }}</h2>
-        @foreach (config('about.pendidikan', []) as [$gelar, $kampus, $waktu])
-            <article class="ab-row">
-                <div class="ab-top"><h3>{{ __($gelar) }}</h3><small>{{ $tgl($waktu) }}</small></div>
-                <p class="ab-org">{{ $kampus }}</p>
+        @foreach (config('about.pendidikan', []) as $p)
+            @php
+                [$gelar, $kampus, $waktu] = $p;
+                $logo = $p[3] ?? null;
+            @endphp
+            <article class="ab-row ab-edu">
+                <div class="tl-logo">
+                    @if ($logo && file_exists(public_path('images/'.$logo)))
+                        <img src="{{ asset('images/'.$logo) }}" alt="{{ $kampus }}">
+                    @else
+                        <span>{{ mb_substr($kampus, 0, 1) }}</span>
+                    @endif
+                </div>
+                <div>
+                    <div class="ab-top"><h3>{{ __($gelar) }}</h3><small>{{ $tgl($waktu) }}</small></div>
+                    <p class="ab-org">{{ $kampus }}</p>
+                </div>
             </article>
         @endforeach
     </section>
 
+    {{-- ===== EXPERIENCE ===== --}}
     <section class="ab-sec">
         <div class="ab-tabhead">
             <h2>{{ __('Experience') }}</h2>
@@ -72,6 +87,13 @@
                                 @if ($lokasi)
                                     <p class="tl-sub tl-loc">{{ $lokasi }}</p>
                                 @endif
+                                @if (!empty($u['tugas']))
+                                    <ul class="tl-poin">
+                                        @foreach ($u['tugas'] as $t)
+                                            <li>{{ __($t) }}</li>
+                                        @endforeach
+                                    </ul>
+                                @endif
                                 <div class="tl-roles">
                                     @foreach ($anak as $r)
                                         <div class="tl-role">
@@ -80,6 +102,13 @@
                                                 <time>{{ $tgl($r[3] ?? '') }}</time>
                                             </div>
                                             <p class="tl-sub">{{ $r[2] ?? '' }}</p>
+                                            @if (!empty($r['tugas']))
+                                                <ul class="tl-poin">
+                                                    @foreach ($r['tugas'] as $t)
+                                                        <li>{{ __($t) }}</li>
+                                                    @endforeach
+                                                </ul>
+                                            @endif
                                         </div>
                                     @endforeach
                                 </div>
@@ -96,6 +125,13 @@
                                                 <h4>{{ __($r[1] ?? '') }}</h4>
                                                 <time>{{ $tgl($r[3] ?? '') }}</time>
                                             </div>
+                                            @if (!empty($r['tugas']))
+                                                <ul class="tl-poin">
+                                                    @foreach ($r['tugas'] as $t)
+                                                        <li>{{ __($t) }}</li>
+                                                    @endforeach
+                                                </ul>
+                                            @endif
                                         </div>
                                     @endforeach
                                 </div>
@@ -108,6 +144,13 @@
                                 <p class="tl-sub">{{ $org }}</p>
                                 @if ($lokasi)
                                     <p class="tl-sub tl-loc">{{ $lokasi }}</p>
+                                @endif
+                                @if (!empty($pertama['tugas']))
+                                    <ul class="tl-poin">
+                                        @foreach ($pertama['tugas'] as $t)
+                                            <li>{{ __($t) }}</li>
+                                        @endforeach
+                                    </ul>
                                 @endif
                             @endif
                         </div>

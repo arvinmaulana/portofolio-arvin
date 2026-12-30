@@ -5,28 +5,31 @@ return [
     /* =====================================================
        PROJECTS (tab "Projects")
        judul  : nama proyek
+       role   : peranmu (tampil di halaman detail)
        detail : penjelasan (di kartu terpotong 2 baris)
        foto   : nama file di public/images/
        tags   : teknologi yang dipakai
-       demo   : link web (kosong = tombol Details hilang)
+       demo   : link web (kosong = link View Project hilang)
        kode   : link GitHub
        ===================================================== */
     'proyek' => [
         [
             'judul'  => 'Kantin Digital UPNVJ',
+            'role'   => 'Product Manager: defined user needs, prioritized features, and designed the ordering flow.',
             'detail' => 'UPNVJ Digital Canteen is an integrated digital ecosystem that connects buyers, canteen vendors, and administrators in a single unified system, streamlining the process of ordering, payment, and order tracking.',
             'foto'   => 'kantin.png',
             'tags'   => ['Laravel', 'MySQL', 'JavaScript'],
             'demo'   => 'https://kantindigital-upnvj.kesug.com/',
-            'kode'   => '',
+            'kode'   => 'https://github.com/ErlangYudantara/ProjectUasWeb',
         ],
         [
             'judul'  => 'Rentfy',
+            'role'   => 'UI/UX Designer: designed the user flow and interface of the rental platform.',
             'detail' => 'Rentfy is an integrated digital marketplace that connects item owners and renters in a single unified system, making the rental process easier and safer while maximizing the use of items.',
             'foto'   => 'rentfy.png',
             'tags'   => ['HTML', 'JavaScript', 'CSS'],
             'demo'   => 'https://rentfy.netlify.app/#',
-            'kode'   => '',
+            'kode'   => 'https://github.com/h44dziq/rentfy',
         ],
     ],
 

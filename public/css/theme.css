@@ -48,7 +48,8 @@ html[data-theme="dark"] .card { background: var(--surface); box-shadow: 0 0 0 1p
 .brand { justify-self: start; font-weight: 700; color: var(--text); text-decoration: none; }
 .site-header nav { display: flex; gap: 6px; }
 .site-header nav a { padding: 8px 16px; border-radius: 99px; color: var(--text); opacity: .65; text-decoration: none; font-size: .95rem; transition: opacity .2s, background .2s; }
-.site-header nav a:hover, .site-header nav a.active { opacity: 1; background: color-mix(in srgb, var(--text) 10%, transparent); }
+.site-header nav a:hover { opacity: 1; background: color-mix(in srgb, var(--text) 10%, transparent); }
+.site-header nav a.active { opacity: 1; background: var(--text); color: var(--bg); }
 .alat { display: flex; justify-self: end; gap: 8px; }
 .bulat { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--text); color: var(--bg); font: inherit; font-size: .8rem; font-weight: 700; text-decoration: none; cursor: pointer; }
 .icon-sun { display: none; }
@@ -106,15 +107,15 @@ main:has(.hero-full) { max-width: none; padding: 0; }
 .teks { display: flex; flex: 1; flex-direction: column; }
 .teks span, .baris small { opacity: .65; }
 
-/* Tech Stack (chip berjalan) */
-.stk { overflow: hidden; padding: 10px 0; border: 1px solid var(--line); border-radius: 10px;
-       -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-               mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.stk-track { display: flex; gap: 10px; width: max-content; animation: stk-jalan 30s linear infinite; }
-.stk:hover .stk-track { animation-play-state: paused; }
-.stk-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-family: ui-monospace, monospace; font-size: .85rem; white-space: nowrap; }
-html[data-theme="dark"] .stk-chip img { filter: grayscale(1) brightness(1.8); }
-@keyframes stk-jalan { to { transform: translateX(-50%); } }
+/* Skills */
+.sk { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sk-card { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); transition: translate .2s, border-color .2s; }
+.sk-card:hover { translate: 0 -3px; border-color: var(--text); }
+.sk-judul { margin: 0 0 18px; font-family: ui-monospace, monospace; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.sk-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.stk-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; font-family: ui-monospace, monospace; font-size: .85rem; white-space: nowrap; }
+html[data-theme="dark"] .stk-chip img[src*="nextjs"] { filter: invert(1); }
+@media (max-width: 640px) { .sk { grid-template-columns: 1fr; } }
 
 /* Highlights */
 .blok-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
@@ -162,6 +163,8 @@ html[data-theme="dark"] .stk-chip img { filter: grayscale(1) brightness(1.8); }
 .ab-top h3 { margin: 0; font-size: 1.1rem; }
 .ab-top small { font-family: ui-monospace, monospace; opacity: .6; white-space: nowrap; }
 .ab-org { margin: 2px 0 0; opacity: .65; }
+.ab-edu { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 20px; align-items: center; }
+@media (max-width: 640px) { .ab-edu { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; } .ab-edu .tl-logo { width: 56px; height: 56px; } .ab-edu .ab-top { flex-direction: column; gap: 2px; } }
 
 /* Tombol Work / Organization */
 .ab-tabhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
@@ -238,31 +241,34 @@ main:has(.pf) { max-width: 1052px; padding: 56px 24px 64px; }
 @media (max-width: 800px) { .pf-geser { grid-auto-columns: calc((100% - 16px) / 2); } }
 @media (max-width: 560px) { .pf-geser { grid-auto-columns: 85%; } }
 
-
 /* =========================================================
    7. HALAMAN DETAIL PROJECT
    ========================================================= */
 main:has(.dt) { max-width: 1052px; padding: 48px 24px 64px; }
-.dt { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.dt { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-items: start; }
 .dt h1 { margin: 8px 0 16px; font-size: 2rem; }
 .dt section { margin-top: 16px; }
 .dt section:not(.dt-nav) { padding-top: 16px; border-top: 1px solid var(--line); }
 .dt > div:nth-child(2) { border-bottom: 1px solid var(--line); }
 
-/* Tombol */
-.dt-pil, .dt-share { padding: 6px 14px; border: 1px solid var(--line); border-radius: 20px; background: transparent; color: var(--text); font: inherit; font-size: .85rem; text-decoration: none; cursor: pointer; }
-.dt-share { border-radius: 6px; }
-.dt-kembali { display: inline-block; width: fit-content; margin-bottom: 16px; padding: 6px 12px; border-radius: 8px; background: var(--surface); line-height: 1.4; }
+/* Baris atas: tombol kembali dan nomor project */
+.dt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+/* Tombol dan nomor */
+.dt-pil, .dt-share { padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--text); font: inherit; font-size: .85rem; text-decoration: none; cursor: pointer; }
+.dt-kembali, .dt-nomor { padding: 6px 12px; border-radius: 8px; background: var(--surface); line-height: 1.4; }
+.dt-nomor { border: 1px solid var(--line); color: var(--text); font-size: .85rem; }
 
 /* Kartu foto */
-.dt-kiri { display: flex; flex-direction: column; gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.dt-atas, .dt-bawah { display: flex; align-items: center; gap: 12px; }
-.dt-atas { justify-content: flex-end; }
-.dt-bawah { justify-content: space-between; }
-.dt-bawah a { color: var(--text); }
-.dt-bawah span { margin-left: auto; }
-.dt-foto { display: grid; flex: 1; place-items: center; min-height: 220px; }
-.dt-foto img { width: 100%; border-radius: 8px; }
+.dt-kiri { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.dt-foto { display: grid; place-items: center; }
+.dt-foto img { display: block; width: 100%; border-radius: 6px; }
+
+/* Links di bawah foto */
+.dt-links { margin-top: 20px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.dt-link { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.dt-link svg { flex: none; width: 20px; height: 20px; }
+.dt-link a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; overflow-wrap: anywhere; }
 
 /* Isi kanan */
 .dt-label { margin: 0 0 6px; font-family: ui-monospace, monospace; font-size: .75rem; letter-spacing: .08em; opacity: .6; }
@@ -270,7 +276,7 @@ main:has(.dt) { max-width: 1052px; padding: 48px 24px 64px; }
 .dt-tags { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 16px; }
 .dt-tags span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-family: ui-monospace, monospace; font-size: .85rem; }
 .dt-tags img { object-fit: contain; }
-html[data-theme="dark"] .dt-tags img { filter: grayscale(1) brightness(1.8); }
+html[data-theme="dark"] :is(.dt-kembali, .dt-nomor, .dt-tags span, .dt-nav a) { background: #1f1f1f; border-color: #3a3a3a; }
 
 /* Previous di kiri, Next di kanan */
 .dt-nav { grid-column: 1 / -1; display: flex; justify-content: space-between; }
@@ -280,7 +286,6 @@ html[data-theme="dark"] .dt-tags img { filter: grayscale(1) brightness(1.8); }
     .dt { grid-template-columns: 1fr; row-gap: 24px; }
     .dt > div:nth-child(2) { border-bottom: 0; }
 }
-
 
 /* =========================================================
    8. HALAMAN CONTACT
@@ -340,12 +345,22 @@ main:has(.ct) { max-width: 776px; padding: 40px 24px 64px; }
     to   { transform: scale(1); opacity: 0; }
 }
 
-/* =========================================================
-   11. MENU BAWAH (KHUSUS HP)
-   ========================================================= */
-@media (max-width: 640px) {
-    .site-header { backdrop-filter: none; background: var(--bg); }
+/* 10. KARTU 3D */
+.kartu-3d { width: 420px; height: 70vh; }
 
+@media (max-width: 800px) {
+    .kartu-3d { width: 100%; height: 520px; }
+}
+
+/* =========================================================
+   11. TAMPILAN HP
+   ========================================================= */
+/* Playlist Spotify */
+iframe[src*="spotify"] { display: block; width: 100% !important; max-width: 100%; border: 0; border-radius: 12px; color-scheme: normal; }
+
+@media (max-width: 640px) {
+    /* Menu bawah */
+    .site-header { backdrop-filter: none; background: var(--bg); }
     .site-header nav {
         position: fixed;
         left: 12px;
@@ -360,6 +375,33 @@ main:has(.ct) { max-width: 776px; padding: 40px 24px 64px; }
         box-shadow: 0 8px 24px #00000026;
     }
     .site-header nav a { flex: 1; padding: 10px 4px; text-align: center; font-size: .85rem; }
+    body { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 
-    body { padding-bottom: 80px; }
+    /* Home: foto di atas, tulisan di bawah */
+    .hero-full { min-height: auto; height: auto; }
+    .hero-wrap { display: flex; flex-direction: column; gap: 16px; min-height: auto; }
+    .hero-wrap .kartu-3d { order: -1; width: 100%; height: 420px; }
+
+    /* Footer */
+    .kaki { padding: 32px 20px; }
+    .kaki-link { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 8px; }
+    .kaki-link a { gap: 6px; font-size: .85rem; }
+    .kaki-hak { width: 100%; margin-top: 20px; text-align: right; font-size: .8rem; }
+
+    /* Halaman detail project */
+    main:has(.dt) { padding: 20px 16px 32px; }
+    .dt { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+    .dt h1 { font-size: 1.6rem; }
+    .dt-teks { font-size: .95rem; }
+
+    /* Urutan: foto, penjelasan, links, tombol pindah project */
+    .dt > div:first-child { display: contents; }
+    .dt-kiri { order: 1; padding: 8px; }
+    .dt > div:nth-child(2) { order: 2; }
+    .dt-links { order: 3; margin-top: 0; }
+    .dt-nav { order: 4; gap: 10px; }
+
+    .dt-tags { gap: 8px; }
+    .dt-tags span { padding: 6px 10px; font-size: .8rem; }
+    .dt-nav a { flex: 1; text-align: center; font-size: .9rem; }
 }
