@@ -11,7 +11,7 @@
     <header class="ab-head">
         <h1>{{ __('About') }}</h1>
         <p class="ab-meta">Jakarta, Indonesia — {{ __('Open To Work') }}</p>
-        <p>{{ __("I'm currently in my third semester of Information Systems at UPNVJ, where I'm continuously exploring the intersection of technology, business, and user experience. My interest in Product Management and UI/UX Design has led me to develop skills in digital product development, product roadmapping, and user-centered problem solving through KSM VeteranTech and hands-on experience with Figma.") }}</p>
+        <p>{{ __("I'm a third-semester Information Systems student at UPNVJ, exploring where technology, business, and user experience meet. Through KSM VeteranTech and Figma, I'm building skills in product roadmapping and user-centered problem solving, which I've applied as a UI/UX designer for Rentfy and a Product Manager for Kantin Digital UPNVJ.") }}</p>
     </header>
 
     {{-- ===== EDUCATION ===== --}}

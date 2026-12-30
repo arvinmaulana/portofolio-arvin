@@ -34,7 +34,7 @@ return [
             'Coordinated with speakers, mentors, logistics, and security to adjust the event flow in real time.',
         ]],
 
-                // Pengalaman Kerja
+        // Pengalaman Kerja
         ['kerja', 'Host & Co-Host PKP2 PKM', 'Belmawa Kemendiktisaintek', 'Sep 2026', 'belmawa.png', '', 'Jakarta, Indonesia', 'tugas' => [
             'Hosted the presentation and evaluation sessions of the national-level Student Creativity Program Progress Assessment (PKP2 PKM).',
             'Coordinated 15 participating teams from universities across Indonesia to keep technical readiness, schedule, and presentation flow on track.',
